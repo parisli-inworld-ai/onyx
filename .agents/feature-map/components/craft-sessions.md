@@ -196,6 +196,8 @@ Idle and FAILED cleanup commit this proof before deleting runtime resources.
 Retries reuse it only while the runtime is absent and all three values match.
 The reaper can resume deletion after runtime loss. New provisioning and successful sleep clear this proof.
 Heartbeat updates clear it too. Uploads and file deletions commit that update before changing files.
+Upload and file deletion endpoints hold `session_creation_lock` during the mutation.
+The reaper holds the same lock during its final checkpoint commit and runtime termination.
 
 ### `Artifact` (`backend/onyx/db/models.py:Artifact`)
 
